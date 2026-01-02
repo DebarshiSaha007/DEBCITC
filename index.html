@@ -1,0 +1,464 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>ARJUNA 2.0 | Hackathon</title>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;600;800&family=Poppins:wght@300;400;600&display=swap"
+        rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background:
+                radial-gradient(circle at 20% 10%, rgba(0, 229, 255, 0.15), transparent 40%),
+                radial-gradient(circle at 80% 30%, rgba(138, 43, 226, 0.15), transparent 45%),
+                linear-gradient(180deg, #020617, #000814 70%);
+            color: #e6f1ff;
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        body::before {
+            content: "";
+            position: fixed;
+            inset: 0;
+            background-image:
+                linear-gradient(rgba(0, 229, 255, 0.06) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(0, 229, 255, 0.06) 1px, transparent 1px);
+            background-size: 60px 60px;
+            pointer-events: none;
+            z-index: -1;
+        }
+
+        section {
+            scroll-margin-top: 100px;
+        }
+
+
+        .navbar {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 40px;
+            background: rgba(0, 0, 20, 0.85);
+            backdrop-filter: blur(10px);
+            z-index: 1000;
+            border-bottom: 1px solid rgba(0, 229, 255, 0.2);
+        }
+
+        .nav-logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-family: 'Orbitron';
+            color: #00e5ff;
+            font-size: 1.3rem;
+        }
+
+        .logo {
+            width: 48px;
+            height: 48px;
+            border-radius: 50%;
+            background: #000;
+            box-shadow: 0 0 15px rgba(0, 229, 255, 0.5);
+        }
+
+        .nav-links {
+            list-style: none;
+            display: flex;
+            gap: 25px;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: #e6f1ff;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: #00ffea;
+        }
+
+
+        header {
+            position: relative;
+            background: linear-gradient(135deg, #00e5ff, #6a00ff, #00ff9c);
+            padding: 120px 20px;
+            text-align: center;
+            overflow: hidden;
+            margin-top: 70px;
+        }
+
+        header::after {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background: url('https://images.unsplash.com/photo-1581091215367-59ab6c07f8c3') center/cover;
+            opacity: 0.15;
+            mix-blend-mode: screen;
+        }
+
+        header h1 {
+            font-family: 'Orbitron', sans-serif;
+            font-size: clamp(2.5rem, 8vw, 4rem);
+            background: linear-gradient(90deg, #ff0000, #ff7f00, #ffff00, #00ff00, #0000ff, #4b0082, #8f00ff, #ff0000);
+            background-size: 400%;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            animation: rgbGlow 8s linear infinite;
+        }
+
+        @keyframes rgbGlow {
+            0% {
+                background-position: 0%;
+            }
+
+            100% {
+                background-position: 400%;
+            }
+        }
+
+
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: auto;
+            padding: 60px 0;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        .section-title h2 {
+            font-family: 'Orbitron';
+            font-size: 2.2rem;
+            color: #00e5ff;
+            text-shadow: 0 0 15px rgba(0, 229, 255, 0.5);
+        }
+
+        .card-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 25px;
+        }
+
+        .card {
+            background: linear-gradient(145deg, #0b132b, #1c2541);
+            border-radius: 16px;
+            padding: 25px;
+            border: 1px solid rgba(0, 229, 255, 0.2);
+            transition: transform 0.3s;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            border-color: #00e5ff;
+        }
+
+        .card h3 {
+            color: #00e5ff;
+            margin-bottom: 12px;
+        }
+
+
+        .registration-wrapper {
+            max-width: 800px;
+            margin: auto;
+            background: rgba(11, 19, 43, 0.8);
+            backdrop-filter: blur(10px);
+            padding: 40px;
+            border-radius: 20px;
+            border: 1px solid rgba(0, 229, 255, 0.3);
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
+        }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+
+        .input-group {
+            display: flex;
+            flex-direction: column;
+            text-align: left;
+        }
+
+        .input-group.full-width {
+            grid-column: span 2;
+        }
+
+        .input-group label {
+            margin-bottom: 8px;
+            font-size: 0.85rem;
+            color: #00e5ff;
+            font-weight: 600;
+            text-transform: uppercase;
+        }
+
+        input {
+            padding: 14px;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(0, 229, 255, 0.2);
+            border-radius: 10px;
+            color: white;
+            transition: all 0.3s;
+        }
+
+        input:focus {
+            outline: none;
+            border-color: #00e5ff;
+            box-shadow: 0 0 15px rgba(0, 229, 255, 0.3);
+            background: rgba(0, 229, 255, 0.05);
+        }
+
+
+        .btn {
+            display: inline-block;
+            padding: 16px 40px;
+            background: linear-gradient(145deg, #00ffea, #00c3ff);
+            color: #000;
+            font-weight: 800;
+            border-radius: 35px;
+            text-decoration: none;
+            cursor: pointer;
+            border: none;
+            transition: all 0.3s;
+            text-align: center;
+        }
+
+        .register-btn {
+            margin-top: 25px;
+            box-shadow: 0 10px 20px rgba(0, 255, 255, 0.3);
+        }
+
+        .submit-btn {
+            width: 100%;
+            margin-top: 30px;
+            background: linear-gradient(145deg, #ff9800, #f44336);
+            box-shadow: 0 10px 20px rgba(255, 152, 0, 0.3);
+        }
+
+        .btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 30px rgba(0, 255, 255, 0.5);
+        }
+
+        .submit-btn:hover {
+            box-shadow: 0 15px 30px rgba(255, 152, 0, 0.5);
+        }
+
+
+        .gallery-img {
+            width: 100%;
+            height: 220px;
+            object-fit: cover;
+            border-radius: 12px;
+        }
+
+        .prize {
+            text-align: center;
+            background: linear-gradient(135deg, #020024, #090979, #00d4ff);
+            padding: 60px 20px;
+            margin: 40px 0;
+            border-radius: 20px;
+        }
+
+        footer {
+            padding: 40px;
+            text-align: center;
+            background: #000;
+            color: #6fffe9;
+            border-top: 1px solid #1c2541;
+        }
+
+        @media (max-width: 768px) {
+            .form-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .input-group.full-width {
+                grid-column: span 1;
+            }
+
+            .navbar {
+                padding: 15px 20px;
+                flex-direction: column;
+                gap: 10px;
+            }
+
+            .nav-links {
+                font-size: 0.8rem;
+                gap: 12px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <nav class="navbar">
+        <div class="nav-logo">
+            <img src="citc-logo.jpeg" alt="CITC Logo" class="logo"
+                onerror="this.src='https://via.placeholder.com/48/00e5ff/000000?text=CITC'">
+            <span>ARJUNA 2.0</span>
+        </div>
+        <ul class="nav-links">
+            <li><a href="#about">About</a></li>
+            <li><a href="#problems">Problems</a></li>
+            <li><a href="#gallery">Gallery</a></li>
+            <li><a href="#register">Register</a></li>
+            <li><a href="#contact">Contact</a></li>
+        </ul>
+    </nav>
+
+    <header>
+        <h1>ARJUNA 2.0</h1>
+        <p>Aim. Innovate. Achieve.</p>
+        <p>Civil Innovation & Technology Cell, NIT Agartala</p>
+        <a href="#register" class="btn register-btn" id="deb">🚀 Secure Your Spot</a>
+    </header>
+
+    <section class="container" id="about">
+        <div class="prize">
+            <h2>About the Event</h2>
+            <p>A national-level hackathon pushing the boundaries of Smart Infrastructure, Sustainability, and AI.</p>
+            <h2 style="color: #00ff9c; margin-top: 20px;">Prize Pool: ₹1,00,000+</h2>
+        </div>
+    </section>
+
+    <section class="container" id="problems">
+        <div class="section-title">
+            <h2>Problem Statements</h2>
+        </div>
+        <div class="card-grid">
+            <div class="card">
+                <h3>Smart Food Waste</h3>
+                <p>AI-powered systems to track and minimize food waste across urban sectors.</p>
+            </div>
+            <div class="card">
+                <h3>Carbon Tracker</h3>
+                <p>Real-time individual carbon footprint analysis through mobile integration.</p>
+            </div>
+            <div class="card">
+                <h3>Energy Recovery</h3>
+                <p>Capturing industrial waste heat using advanced sensor networks.</p>
+            </div>
+            <div class="card">
+                <h3>Flood Prevention</h3>
+                <p>IoT-based real-time drainage monitoring for smart city resilience.</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="container" id="register">
+        <div class="section-title">
+            <h2>Participant Registration</h2>
+            <p>Fill in your details to join the challenge</p>
+        </div>
+
+        <div class="registration-wrapper">
+            <form id="registrationForm">
+                <div class="form-grid">
+                    <div class="input-group">
+                        <label for="name">Full Name</label>
+                        <input type="text" id="name" placeholder="Enter your name" required>
+                    </div>
+                    <div class="input-group">
+                        <label for="email">Email</label>
+                        <input type="email" id="email" placeholder="email@nitagartala.ac.in" required>
+                    </div>
+                    <div class="input-group">
+                        <label for="branch">Branch</label>
+                        <input type="text" id="branch" placeholder="Civil, CSE, etc." required>
+                    </div>
+                    <div class="input-group">
+                        <label for="semester">Semester</label>
+                        <input type="number" id="semester" placeholder="1-8" required>
+                    </div>
+                    <div class="input-group full-width">
+                        <label for="enroll">Enrollment Number</label>
+                        <input type="text" id="enroll" placeholder="Example: 23BCV001" required>
+                    </div>
+                </div>
+                <button type="submit" class="btn submit-btn" id="submitBtn">🚀 Register for ARJUNA 2.0</button>
+            </form>
+        </div>
+    </section>
+
+    <section class="container" id="gallery">
+        <div class="section-title">
+            <h2>Photo Gallery</h2>
+        </div>
+        <div class="card-grid">
+            <div class="card"><img src="photo-1.jpeg" alt="Event" class="gallery-img"></div>
+            <div class="card"><img src="photo-2.jpeg" alt="Event" class="gallery-img"></div>
+            <div class="card"><img src="photo-3.jpeg" alt="Event" class="gallery-img"></div>
+        </div>
+    </section>
+
+    <section class="container" id="contact">
+        <div class="section-title">
+            <h2>Contact Us</h2>
+        </div>
+        <div class="card" style="text-align: center; max-width: 600px; margin: auto;">
+            <p>📧 citc@nitagartala.ac.in</p>
+            <p>📍 NIT Agartala, Tripura (W)</p>
+        </div>
+    </section>
+
+    <footer>
+        <p>© 2026 Civil Innovation & Technology Cell, NIT Agartala</p>
+    </footer>
+
+    <script>
+        document.getElementById('registrationForm').addEventListener('submit', function (e) {
+            e.preventDefault();
+            const btn = document.getElementById('submitBtn');
+            const originalText = btn.innerText;
+
+            // Visual feedback
+            btn.innerText = "⏳ Processing...";
+            btn.style.opacity = "0.7";
+            btn.style.pointerEvents = "none";
+
+            setTimeout(() => {
+                btn.innerText = "✅ Registration Successful!";
+                btn.style.background = "linear-gradient(145deg, #00e676, #00c853)";
+
+                const name = document.getElementById('name').value;
+                alert(`Congratulations ${name}! You are registered for ARJUNA 2.0.`);
+
+                this.reset();
+
+                setTimeout(() => {
+                    btn.innerText = originalText;
+                    btn.style.background = "";
+                    btn.style.opacity = "1";
+                    btn.style.pointerEvents = "auto";
+                }, 3000);
+            }, 1500);
+        });
+    </script>
+
+</body>
+
+</html>
